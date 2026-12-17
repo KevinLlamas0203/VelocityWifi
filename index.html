@@ -2,942 +2,553 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Velocity Wifi - Internet de Alta Velocidad</title>
-    <link rel="stylesheet" href="indexstyles.css" />
-    <script>
-      let currentSlide = 0;
-      let slides, totalSlides, track, dotsContainer;
-
-      document.addEventListener("DOMContentLoaded", () => {
-        slides = document.querySelectorAll(".carousel-slide");
-        totalSlides = slides.length;
-        track = document.getElementById("carouselTrack");
-        dotsContainer = document.getElementById("carouselDots");
-
-        if (totalSlides === 0) return;
-
-        // Crear dots
-        for (let i = 0; i < totalSlides; i++) {
-          const dot = document.createElement("button");
-          dot.className = "carousel-dot";
-          if (i === 0) dot.classList.add("active");
-          dot.addEventListener("click", () => goToSlide(i));
-          dotsContainer.appendChild(dot);
-        }
-
-        // Auto avance
-        setInterval(() => {
-          moveCarousel(1);
-        }, 5000);
-      });
-
-      function moveCarousel(direction) {
-        currentSlide += direction;
-        if (currentSlide < 0) currentSlide = totalSlides - 1;
-        if (currentSlide >= totalSlides) currentSlide = 0;
-        updateCarousel();
-      }
-
-      function goToSlide(index) {
-        currentSlide = index;
-        updateCarousel();
-      }
-
-      function updateCarousel() {
-        track.style.transform = `translateX(-${currentSlide * 100}%)`;
-
-        document.querySelectorAll(".carousel-dot").forEach((dot, index) => {
-          dot.classList.toggle("active", index === currentSlide);
-        });
-      }
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Velocity Wifi | Internet inalámbrico y fibra óptica</title>
+    <meta name="description" content="Internet inalámbrico y fibra óptica para hogar y negocio en Casimiro Castillo, El Zapotillo, Villa Purificación, Tecomates y más de 10 localidades de Jalisco. Sin contratos forzosos, datos ilimitados y velocidad simétrica." />
+    <meta name="theme-color" content="#f4f2ed" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Velocity Wifi | Internet inalámbrico y fibra óptica" />
+    <meta property="og:description" content="Internet inalámbrico y fibra óptica para hogar y negocio en Casimiro Castillo, El Zapotillo, Villa Purificación, Tecomates y más de 10 localidades de Jalisco. Sin contratos forzosos, datos ilimitados y velocidad simétrica." />
+    <meta property="og:image" content="assets/img/prueba-enlace.webp" />
+    <meta property="og:locale" content="es_MX" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preload" as="image" href="assets/img/prueba-enlace.webp" />
   </head>
   <body>
-    <header>
-      <nav>
-        <div class="logo-container">
-          <img
-            src="VelocityLogoSinFondo.png"
-            alt="Velocity Wifi"
-            class="logo"
-          />
-        </div>
-        <ul class="nav-links">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#beneficios">Beneficios</a></li>
-          <li><a href="#planes">Planes</a></li>
-          <li><a href="#cobertura">Cobertura</a></li>
-          <li><a href="#clientes">Clientes</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </nav>
+    <!-- Íconos: Phosphor Icons (MIT) --><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-check" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol><symbol id="i-arrow-left" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-download" viewBox="0 0 256 256"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol><symbol id="i-external" viewBox="0 0 256 256"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></symbol><symbol id="i-menu" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></symbol><symbol id="i-close" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol><symbol id="i-search" viewBox="0 0 256 256"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-phone" viewBox="0 0 256 256"><path d="M223.94,174.08A48.33,48.33,0,0,1,176,216,136,136,0,0,1,40,80,48.33,48.33,0,0,1,81.92,32.06a8,8,0,0,1,8.3,4.8l21.13,47.2a8,8,0,0,1-.66,7.53L89.32,117a7.93,7.93,0,0,0-.54,7.81c8.27,16.93,25.77,34.22,42.75,42.41a7.92,7.92,0,0,0,7.83-.59l25-21.3a8,8,0,0,1,7.59-.69l47.16,21.13A8,8,0,0,1,223.94,174.08Z" opacity="0.2"/><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol><symbol id="i-pin" viewBox="0 0 256 256"><path d="M128,24a80,80,0,0,0-80,80c0,72,80,128,80,128s80-56,80-128A80,80,0,0,0,128,24Zm0,112a32,32,0,1,1,32-32A32,32,0,0,1,128,136Z" opacity="0.2"/><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol><symbol id="i-gift" viewBox="0 0 256 256"><path d="M208,128v72a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V128Z" opacity="0.2"/><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></symbol><symbol id="i-no-contract" viewBox="0 0 256 256"><path d="M208,88H152V32Z" opacity="0.2"/><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-42.34-82.34L139.31,152l18.35,18.34a8,8,0,0,1-11.32,11.32L128,163.31l-18.34,18.35a8,8,0,0,1-11.32-11.32L116.69,152,98.34,133.66a8,8,0,0,1,11.32-11.32L128,140.69l18.34-18.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-infinity" viewBox="0 0 256 256"><path d="M225.94,161.94a48,48,0,0,1-67.88,0L128,128l30.06-33.94a48,48,0,0,1,67.88,67.88ZM30.06,94.06a48,48,0,0,0,67.88,67.88L128,128,97.94,94.06A48,48,0,0,0,30.06,94.06Z" opacity="0.2"/><path d="M248,128a56,56,0,0,1-95.6,39.6l-.33-.35L92.12,99.55a40,40,0,1,0,0,56.9l8.52-9.62a8,8,0,1,1,12,10.61l-8.69,9.81-.33.35a56,56,0,1,1,0-79.2l.33.35,59.95,67.7a40,40,0,1,0,0-56.9l-8.52,9.62a8,8,0,1,1-12-10.61l8.69-9.81.33-.35A56,56,0,0,1,248,128Z"/></symbol><symbol id="i-wifi" viewBox="0 0 256 256"><path d="M238.2,87.69l-104,125.43a8,8,0,0,1-12.3,0L17.8,87.69a7.79,7.79,0,0,1,1.31-11.21,180.75,180.75,0,0,1,217.78,0A7.79,7.79,0,0,1,238.2,87.69Z" opacity="0.2"/><path d="M247.89,80.91a15.93,15.93,0,0,0-6.17-10.81A186.67,186.67,0,0,0,128,32,186.67,186.67,0,0,0,14.28,70.1,15.93,15.93,0,0,0,8.11,80.91,15.65,15.65,0,0,0,11.65,92.8l104,125.43A15.93,15.93,0,0,0,128,224h0a15.93,15.93,0,0,0,12.31-5.77l104-125.43A15.65,15.65,0,0,0,247.89,80.91ZM128,208,24.09,82.74A170.76,170.76,0,0,1,128,48,170.76,170.76,0,0,1,231.91,82.74Z"/></symbol><symbol id="i-quote" viewBox="0 0 256 256"><path d="M224,56V208l-32-16-32,16-32-16L96,208,64,192,32,208V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z" opacity="0.2"/><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></symbol><symbol id="i-clock" viewBox="0 0 256 256"><path d="M96,240l16-80L48,136,160,16,144,96l64,24Z" opacity="0.2"/><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol><symbol id="i-card" viewBox="0 0 256 256"><path d="M232,96v96a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V96Z" opacity="0.2"/><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"/></symbol><symbol id="i-coins" viewBox="0 0 256 256"><path d="M16,152H48v56H16a8,8,0,0,1-8-8V160A8,8,0,0,1,16,152ZM204,56a28,28,0,0,0-12,2.71h0A28,28,0,1,0,176,85.29h0A28,28,0,1,0,204,56Z" opacity="0.2"/><path d="M230.33,141.06a24.43,24.43,0,0,0-21.24-4.23l-41.84,9.62A28,28,0,0,0,140,112H89.94a31.82,31.82,0,0,0-22.63,9.37L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9ZM164,96a36,36,0,0,0,5.9-.48,36,36,0,1,0,28.22-47A36,36,0,1,0,164,96Zm60-12a20,20,0,1,1-20-20A20,20,0,0,1,224,84ZM164,40a20,20,0,0,1,19.25,14.61,36,36,0,0,0-15,24.93A20.42,20.42,0,0,1,164,80a20,20,0,0,1,0-40Z"/></symbol><symbol id="i-devices" viewBox="0 0 256 256"><path d="M200,64V80H176a16,16,0,0,0-16,16v80H40a16,16,0,0,1-16-16V64A16,16,0,0,1,40,48H184A16,16,0,0,1,200,64Z" opacity="0.2"/><path d="M224,72H208V64a24,24,0,0,0-24-24H40A24,24,0,0,0,16,64v96a24,24,0,0,0,24,24H152v8a24,24,0,0,0,24,24h48a24,24,0,0,0,24-24V96A24,24,0,0,0,224,72ZM40,168a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H184a8,8,0,0,1,8,8v8H176a24,24,0,0,0-24,24v72Zm192,24a8,8,0,0,1-8,8H176a8,8,0,0,1-8-8V96a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Zm-96,16a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h40A8,8,0,0,1,136,208Zm80-96a8,8,0,0,1-8,8H192a8,8,0,0,1,0-16h16A8,8,0,0,1,216,112Z"/></symbol><symbol id="i-toolbox" viewBox="0 0 256 256"><path d="M232,120v72a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V120Z" opacity="0.2"/><path d="M224,64H176V56a24,24,0,0,0-24-24H104A24,24,0,0,0,80,56v8H32A16,16,0,0,0,16,80V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V80A16,16,0,0,0,224,64ZM96,56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM32,80H224v32H192v-8a8,8,0,0,0-16,0v8H80v-8a8,8,0,0,0-16,0v8H32ZM224,192H32V128H64v8a8,8,0,0,0,16,0v-8h96v8a8,8,0,0,0,16,0v-8h32v64Z"/></symbol><symbol id="i-users" viewBox="0 0 256 256"><path d="M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z" opacity="0.2"/><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></symbol><symbol id="i-updown" viewBox="0 0 256 256"><path d="M176,48V208H80V48Z" opacity="0.2"/><path d="M117.66,170.34a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32,0l-32-32a8,8,0,0,1,11.32-11.32L72,188.69V48a8,8,0,0,1,16,0V188.69l18.34-18.35A8,8,0,0,1,117.66,170.34Zm96-96-32-32a8,8,0,0,0-11.32,0l-32,32a8,8,0,0,0,11.32,11.32L168,67.31V208a8,8,0,0,0,16,0V67.31l18.34,18.35a8,8,0,0,0,11.32-11.32Z"/></symbol><symbol id="i-wrench" viewBox="0 0 256 256"><path d="M224,96a64,64,0,0,1-94.94,56L73,217A24,24,0,0,1,39,183L104,126.94a64,64,0,0,1,80-90.29L144,80l5.66,26.34L176,112l43.35-40A63.8,63.8,0,0,1,224,96Z" opacity="0.2"/><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></symbol><symbol id="i-calendar" viewBox="0 0 256 256"><path d="M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z" opacity="0.2"/><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z"/></symbol><symbol id="i-cash" viewBox="0 0 256 256"><path d="M160,128a32,32,0,1,1-32-32A32,32,0,0,1,160,128Zm40-64a48.85,48.85,0,0,0,40,40V64Zm0,128h40V152A48.85,48.85,0,0,0,200,192ZM16,152v40H56A48.85,48.85,0,0,0,16,152Zm0-48A48.85,48.85,0,0,0,56,64H16Z" opacity="0.2"/><path d="M128,88a40,40,0,1,0,40,40A40,40,0,0,0,128,88Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,152ZM240,56H16a8,8,0,0,0-8,8V192a8,8,0,0,0,8,8H240a8,8,0,0,0,8-8V64A8,8,0,0,0,240,56ZM24,72H45.37A40.81,40.81,0,0,1,24,93.37Zm0,112V162.63A40.81,40.81,0,0,1,45.37,184Zm208,0H210.63A40.81,40.81,0,0,1,232,162.63Zm0-38.35A56.78,56.78,0,0,0,193.65,184H62.35A56.78,56.78,0,0,0,24,145.65v-35.3A56.78,56.78,0,0,0,62.35,72h131.3A56.78,56.78,0,0,0,232,110.35Zm0-52.28A40.81,40.81,0,0,1,210.63,72H232Z"/></symbol><symbol id="i-send" viewBox="0 0 256 256"><path d="M223.69,42.18l-58.22,192a8,8,0,0,1-14.92,1.25L108,148,20.58,105.45a8,8,0,0,1,1.25-14.92l192-58.22A8,8,0,0,1,223.69,42.18Z" opacity="0.2"/><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></symbol><symbol id="i-alert" viewBox="0 0 256 256"><path d="M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol><symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M194.82,151.43l-55.09,20.3-20.3,55.09a7.92,7.92,0,0,1-14.86,0l-20.3-55.09-55.09-20.3a7.92,7.92,0,0,1,0-14.86l55.09-20.3,20.3-55.09a7.92,7.92,0,0,1,14.86,0l20.3,55.09,55.09,20.3A7.92,7.92,0,0,1,194.82,151.43Z" opacity="0.2"/><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol><symbol id="i-tower" viewBox="0 0 256 256"><path d="M200,88a72,72,0,0,1-39.8,64.4L128,88,95.8,152.4A72,72,0,1,1,200,88Z" opacity="0.2"/><path d="M135.16,84.42a8,8,0,0,0-14.32,0l-72,144a8,8,0,0,0,14.31,7.16L77,208h102.1l13.79,27.58A8,8,0,0,0,200,240a8,8,0,0,0,7.15-11.58ZM128,105.89,155.06,160H100.94ZM85,192l8-16h70.1l8,16Zm74.54-98.26a32,32,0,1,0-63,0,8,8,0,1,1-15.74,2.85,48,48,0,1,1,94.46,0,8,8,0,0,1-7.86,6.58,8.74,8.74,0,0,1-1.43-.13A8,8,0,0,1,159.49,93.74ZM64.15,136.21a80,80,0,1,1,127.7,0,8,8,0,0,1-12.76-9.65,64,64,0,1,0-102.18,0,8,8,0,0,1-12.76,9.65Z"/></symbol><symbol id="i-seal" viewBox="0 0 256 256"><path d="M232,128c0,12.51-17.82,21.95-22.68,33.69-4.68,11.32,1.42,30.65-7.78,39.85s-28.53,3.1-39.85,7.78C150,214.18,140.5,232,128,232s-22-17.82-33.69-22.68c-11.32-4.68-30.65,1.42-39.85-7.78s-3.1-28.53-7.78-39.85C41.82,150,24,140.5,24,128s17.82-22,22.68-33.69C51.36,83,45.26,63.66,54.46,54.46S83,51.36,94.31,46.68C106.05,41.82,115.5,24,128,24S150,41.82,161.69,46.68c11.32,4.68,30.65-1.42,39.85,7.78s3.1,28.53,7.78,39.85C214.18,106.05,232,115.5,232,128Z" opacity="0.2"/><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="#inicio" aria-label="Velocity Wifi, ir al inicio">
+          <img src="assets/img/logo.webp" alt="Velocity Wifi" width="560" height="199" />
+        </a>
+        <nav class="nav" aria-label="Principal">
+          <ul class="nav__links">
+            <li><a href="#planes">Planes</a></li>
+            <li><a href="#cobertura">Cobertura</a></li>
+            <li><a href="#instalacion">Instalación</a></li>
+            <li><a href="#preguntas">Preguntas</a></li>
+            <li><a href="#clientes">Clientes</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+          <a class="btn btn--primary" href="#solicitar">Solicitar instalación</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+            <svg class="icon icon--open" aria-hidden="true"><use href="#i-menu"/></svg>
+            <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+          </button>
+        </nav>
+      </div>
     </header>
 
-    <section id="inicio" class="hero">
-     
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1>Internet de Alta Velocidad para Tu Hogar o Negocio</h1>
-          <p>
-            Conectividad confiable y de calidad. Sin contratos forzosos, datos
-            ilimitados y velocidad simétrica.
-          </p>
+    <div class="mobile-menu" id="mobile-menu">
+      <ul>
+          <li><a href="#planes">Planes<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+          <li><a href="#cobertura">Cobertura<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+          <li><a href="#instalacion">Instalación<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+          <li><a href="#preguntas">Preguntas<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+          <li><a href="#clientes">Clientes<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+          <li><a href="#contacto">Contacto<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+      </ul>
+      <a class="btn btn--primary" href="#solicitar">Solicitar instalación<svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn--ghost" href="https://wa.me/523344510877?text=Hola%2C%20me%20interesa%20contratar%20internet%20con%20Velocity%20Wifi" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Escribir por WhatsApp</a>
+    </div>
 
-          <div class="cta-buttons">
-            <a
-              href="https://wa.me/523344510877?text=Hola%2C%20me%20interesa%20contratar%20internet%20con%20Velocity%20Wifi"
-              class="btn-primary"
-              target="_blank"
-            >
-              <svg viewBox="0 0 24 24" width="24" height="24">
-                <path
-                  fill="currentColor"
-                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
-                />
-              </svg>
-              Contratar Ahora
-            </a>
-            <a href="#planes" class="btn-secondary">
-              <svg
-                viewBox="0 0 24 24"
-                width="24"
-                height="24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 16v-4M12 8h.01" />
-              </svg>
-              Ver Planes
-            </a>
-          </div>
+    <datalist id="towns-list"><option value="Casimiro Castillo"></option><option value="El Zapotillo"></option><option value="Lo Arado"></option><option value="Ejido Modelo"></option><option value="Villa Purificación"></option><option value="Ejido Corral de Piedra"></option><option value="San Miguel"></option><option value="Llano del Higo"></option><option value="Los Cimientos"></option><option value="Zapotán"></option><option value="Tecomates"></option><option value="Poblado Piedra Pesada"></option></datalist>
 
-          <div class="hero-stats">
-            <div class="stat-item">
-              <span class="stat-number">100%</span>
-              <span class="stat-label">Ilimitado</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">7 Días</span>
-              <span class="stat-label">Gratis</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">0</span>
-              <span class="stat-label">Contratos</span>
-            </div>
-          </div>
-        </div>
+    <main id="contenido">
+      <!-- Inicio -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="wrap hero__grid">
+          <div class="hero__copy">
+            <p class="hero__tag" data-enter style="--i: 0"><span class="live-dot" aria-hidden="true"></span>Cobertura en 10+ localidades de Jalisco</p>
+            <h1 class="display" id="hero-title" data-enter style="--i: 1">Internet <span class="accent">inalámbrico y fibra óptica</span> para tu hogar o negocio</h1>
+            <p class="lead" data-enter style="--i: 2">Conectividad confiable y de calidad. Sin contratos forzosos, datos ilimitados y velocidad simétrica.</p>
 
-        <div class="hero-visual">
-          <div class="wifi-animation">
-            <div class="wifi-ring"></div>
-            <div class="wifi-ring"></div>
-            <div class="wifi-ring"></div>
-            <div class="wifi-center"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="beneficios" class="benefits">
-      <!-- Imagen decorativa opcional - reemplaza 'benefits-image.jpg' con tu imagen -->
-      <img src="benefits-image.jpg" alt="" class="benefits-bg" />
-
-      <div class="section-header">
-        <h2 class="section-title">¿Por qué elegir Velocity Wifi?</h2>
-        <p class="section-subtitle">
-          Ofrecemos la mejor experiencia de conectividad con beneficios
-          exclusivos para nuestros clientes
-        </p>
-      </div>
-
-      <div class="benefits-grid">
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M20 7h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zM10 4h4v3h-4V4zm10 16H4V9h16v11z"
-              />
-              <path
-                d="M12 11c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"
-              />
-            </svg>
-          </div>
-          <h3>Primera Semana Gratis</h3>
-          <p>
-            Prueba nuestro servicio durante 7 días completamente gratis.
-            Experimenta la velocidad y calidad antes de comprometerte.
-          </p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"
-              />
-              <path d="M8 15h8v2H8zm0-3h8v2H8zm0-3h5v2H8z" />
-            </svg>
-          </div>
-          <h3>Sin Contratos Forzosos</h3>
-          <p>
-            Cancela cuando quieras sin penalizaciones. No te atamos a contratos
-            a largo plazo, tu satisfacción es nuestra prioridad.
-          </p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
-              />
-              <path d="M11 7h2v6h-2zm0 8h2v2h-2z" />
-            </svg>
-          </div>
-          <h3>Datos Ilimitados</h3>
-          <p>
-            Navega sin preocuparte por límites. Disfruta de datos completamente
-            ilimitados con velocidad simétrica real.
-          </p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"
-              />
-            </svg>
-          </div>
-          <h3>Cobertura Extendida</h3>
-          <p>
-            Llegamos hasta donde otros no llegan. Cobertura en zonas rurales y
-            urbanas de difícil acceso.
-          </p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"
-              />
-            </svg>
-          </div>
-          <h3>Cotizaciones Especiales</h3>
-          <p>
-            ¿No tenemos cobertura en tu zona? Podemos hacer una cotización
-            especial para llevarte internet.
-          </p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9z"
-              />
-              <path d="M12 8v5l4.25 2.52.77-1.28-3.52-2.09V8z" />
-            </svg>
-          </div>
-          <h3>Instalación Rápida</h3>
-          <p>
-            Muy bajo tiempo de espera para tu instalación. Agenda hoy y estarás
-            conectado en tiempo récord.
-          </p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12z"
-              />
-              <path d="M6.5 9.5h3v1h-3zm0 2h3v1h-3zm11-2h-7v5h7z" />
-            </svg>
-          </div>
-          <h3>Facilidades de Pago</h3>
-          <p>
-            Diferimos los costos de instalación para tu comodidad. Opciones
-            flexibles que se adaptan a tu presupuesto.
-          </p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"
-              />
-            </svg>
-          </div>
-          <h3>Descuento por Equipos</h3>
-          <p>
-            ¿Tienes equipos compatibles? Te los descontamos de la instalación.
-            Aprovecha tus dispositivos existentes.
-          </p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"
-              />
-            </svg>
-          </div>
-          <h3>Programa de Referencias</h3>
-          <p>
-            Recomiéndanos y gana. Por cada amigo o familiar que instale, recibe
-            1 mes gratis de servicio.
-          </p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"
-              />
-            </svg>
-          </div>
-          <h3>Velocidad Simétrica</h3>
-          <p>
-            Misma velocidad de subida y bajada. Perfecto para videollamadas,
-            streaming y trabajo desde casa.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Carousel Section -->
-    <section class="carousel-section">
-      <div class="carousel-container">
-        <div class="section-header">
-          <h2 class="section-title">Nuestro Trabajo</h2>
-          <p class="section-subtitle">
-            Conoce nuestras instalaciones y la calidad de nuestro servicio
-          </p>
-        </div>
-
-        <div class="carousel-wrapper">
-          <div class="carousel-track" id="carouselTrack">
-            <!-- Slide 1 - Reemplaza 'carousel-1.jpg' con tus imágenes -->
-            <div class="carousel-slide">
-              <img src="rack.webp" alt="Instalación Velocity Wifi" />
-              <div class="carousel-caption">
-                <h3>Instalaciones Profesionales</h3>
-                <p>Equipos de última generación y técnicos certificados</p>
+            <form class="checker" data-enter style="--i: 3" novalidate>
+              <label class="checker__label" for="checker-input">¿Hay cobertura en tu localidad?</label>
+              <div class="checker__row">
+                <span class="checker__field">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                  <input id="checker-input" name="localidad" type="text" list="towns-list" autocomplete="off" placeholder="Ej. Tecomates" />
+                </span>
+                <button class="btn btn--primary" type="submit">Verificar</button>
               </div>
-            </div>
+              <div class="checker__result" aria-live="polite"></div>
+            </form>
 
-            <!-- Slide 2 -->
-            <div class="carousel-slide">
-              <img src="equipos.png" alt="Equipos Velocity Wifi" />
-              <div class="carousel-caption">
-                <h3>Tecnología de Punta</h3>
-                <p>Los mejores equipos para garantizar tu conectividad</p>
+            <p class="hero__links" data-enter style="--i: 4">
+              <a href="#planes">Ver planes<svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+              <a href="https://wa.me/523344510877?text=Hola%2C%20me%20interesa%20contratar%20internet%20con%20Velocity%20Wifi" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Escribir por WhatsApp</a>
+            </p>
+          </div>
+          <figure class="hero__media" data-enter-media>
+            <img src="assets/img/prueba-enlace.webp" alt="Antena de enlace inalámbrico instalada en una azotea" width="1111" height="763" fetchpriority="high" />
+            <figcaption class="signal-chip">
+              <span class="signal-chip__icon"><svg class="icon" aria-hidden="true"><use href="#i-updown"/></svg></span>
+              <span class="signal-chip__text"><strong>Velocidad simétrica</strong><small>Misma velocidad de subida y bajada</small></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="wrap">
+          <ul class="facts" role="list" data-enter style="--i: 5">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-no-contract"/></svg><span><strong>Sin contratos</strong> forzosos</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-infinity"/></svg><span><strong>Datos</strong> ilimitados</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-updown"/></svg><span><strong>Velocidad</strong> simétrica</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>10+</strong> localidades</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Planes -->
+      <section class="section section--night" id="planes" aria-labelledby="planes-title">
+        <div class="wrap">
+          <div class="section-head section-head--split">
+            <h2 class="h2" id="planes-title">Planes de internet</h2>
+            <p class="lead">Elige el plan para tus necesidades. Todos incluyen datos ilimitados y velocidad simétrica.</p>
+          </div>
+          <div class="plans">
+          <article class="plan" style="--i: 0" data-plan="10">
+            <p class="plan__badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>Recomendado para ti</p>
+            <p class="plan__speed"><span class="num">10</span><span class="unit">Mbps</span></p>
+            <div class="plan__meter" aria-hidden="true"><span style="--v: 0.1667"></span></div>
+            <h3 class="plan__fit">Ideal para navegación básica</h3>
+            <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Redes sociales y mensajería</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>1-2 dispositivos conectados</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Datos ilimitados y simétricos</span></li></ul>
+            <a class="btn btn--light" href="https://wa.me/523344510877?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20plan%2010%20Mbps" target="_blank" rel="noopener">Solicitar 10 Mbps<svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+          <article class="plan" style="--i: 1" data-plan="20">
+            <p class="plan__badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>Recomendado para ti</p>
+            <p class="plan__speed"><span class="num">20</span><span class="unit">Mbps</span></p>
+            <div class="plan__meter" aria-hidden="true"><span style="--v: 0.3333"></span></div>
+            <h3 class="plan__fit">Perfecto para el hogar</h3>
+            <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Streaming en HD</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>3-4 dispositivos conectados</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Datos ilimitados y simétricos</span></li></ul>
+            <a class="btn btn--light" href="https://wa.me/523344510877?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20plan%2020%20Mbps" target="_blank" rel="noopener">Solicitar 20 Mbps<svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+          <article class="plan" style="--i: 2" data-plan="30">
+            <p class="plan__badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>Recomendado para ti</p>
+            <p class="plan__speed"><span class="num">30</span><span class="unit">Mbps</span></p>
+            <div class="plan__meter" aria-hidden="true"><span style="--v: 0.5000"></span></div>
+            <h3 class="plan__fit">Para familias grandes</h3>
+            <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Múltiples dispositivos</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Gaming y trabajo remoto</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Datos ilimitados y simétricos</span></li></ul>
+            <a class="btn btn--light" href="https://wa.me/523344510877?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20plan%2030%20Mbps" target="_blank" rel="noopener">Solicitar 30 Mbps<svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+          <article class="plan" style="--i: 3" data-plan="60">
+            <p class="plan__badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>Recomendado para ti</p>
+            <p class="plan__speed"><span class="num">60</span><span class="unit">Mbps</span></p>
+            <div class="plan__meter" aria-hidden="true"><span style="--v: 1.0000"></span></div>
+            <h3 class="plan__fit">Máximo rendimiento</h3>
+            <ul><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Streaming 4K sin interrupciones</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Ideal para negocios</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Datos ilimitados y simétricos</span></li></ul>
+            <a class="btn btn--light" href="https://wa.me/523344510877?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20plan%2060%20Mbps" target="_blank" rel="noopener">Solicitar 60 Mbps<svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+          </div>
+
+          <div class="planner" id="asistente">
+            <div class="planner__intro">
+              <h3 class="h3">¿No sabes qué plan elegir?</h3>
+              <p>Responde dos preguntas y te sugerimos uno.</p>
+            </div>
+            <form class="planner__form" novalidate>
+              <fieldset class="planner__q">
+                <legend>¿Cuántos dispositivos se conectan al mismo tiempo?</legend>
+                <div class="chips"><label class="chip"><input type="radio" name="dispositivos" value="10" /><span>1 a 2</span></label><label class="chip"><input type="radio" name="dispositivos" value="20" /><span>3 a 4</span></label><label class="chip"><input type="radio" name="dispositivos" value="30" /><span>5 o más</span></label></div>
+              </fieldset>
+              <fieldset class="planner__q">
+                <legend>¿Para qué usas más internet?</legend>
+                <div class="chips"><label class="chip"><input type="radio" name="uso" value="10" /><span>Navegar y redes sociales</span></label><label class="chip"><input type="radio" name="uso" value="20" /><span>Streaming en HD</span></label><label class="chip"><input type="radio" name="uso" value="30" /><span>Gaming o trabajo remoto</span></label><label class="chip"><input type="radio" name="uso" value="60" /><span>Streaming 4K o negocio</span></label></div>
+              </fieldset>
+            </form>
+            <div class="planner__result" aria-live="polite">
+              <p class="planner__empty">Elige una opción en cada pregunta.</p>
+            </div>
+          </div>
+
+          <div class="plans-foot">
+            <p>Los precios y costos de instalación pueden variar según tu zona.</p>
+            <a class="btn btn--ghost-light" href="https://wa.me/523344510877?text=Hola%2C%20quiero%20consultar%20el%20precio%20en%20mi%20zona" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Consultar precio en mi zona</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beneficios -->
+      <section class="section" id="beneficios" aria-labelledby="beneficios-title">
+        <div class="wrap benefits">
+          <div class="benefits__intro">
+            <h2 class="h2" id="beneficios-title">¿Por qué elegir Velocity Wifi?</h2>
+            <p class="lead">Beneficios pensados para que contratar sea fácil y quedarte sea tu decisión.</p>
+            <a class="btn btn--primary" href="#solicitar">Solicitar instalación<svg class="icon icon--arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </div>
+          <ul class="benefit-list" role="list">
+            <li class="benefit benefit--lead">
+              <span class="benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-no-contract"/></svg></span>
+              <h3 class="h3">Sin contratos forzosos</h3>
+              <p>Cancela cuando quieras sin penalizaciones. No te atamos a contratos a largo plazo, tu satisfacción es nuestra prioridad.</p>
+            </li>
+            <li class="benefit benefit--lead">
+              <span class="benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-infinity"/></svg></span>
+              <h3 class="h3">Datos ilimitados</h3>
+              <p>Navega sin preocuparte por límites. Disfruta de datos completamente ilimitados con velocidad simétrica real.</p>
+            </li>
+            <li class="benefit benefit--lead">
+              <span class="benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-updown"/></svg></span>
+              <h3 class="h3">Velocidad simétrica</h3>
+              <p>Misma velocidad de subida y bajada. Perfecto para videollamadas, streaming y trabajo desde casa.</p>
+            </li>
+            <li class="benefit">
+              <span class="benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+              <h3 class="h3">Cobertura extendida</h3>
+              <p>Llegamos hasta donde otros no llegan. Cobertura en zonas rurales y urbanas de difícil acceso.</p>
+            </li>
+            <li class="benefit">
+              <span class="benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              <h3 class="h3">Instalación rápida</h3>
+              <p>Muy bajo tiempo de espera para tu instalación. Agenda hoy y estarás conectado en tiempo récord.</p>
+            </li>
+            <li class="benefit">
+              <span class="benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-coins"/></svg></span>
+              <h3 class="h3">Facilidades de pago</h3>
+              <p>Diferimos los costos de instalación para tu comodidad. Opciones flexibles que se adaptan a tu presupuesto.</p>
+            </li>
+            <li class="benefit">
+              <span class="benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-devices"/></svg></span>
+              <h3 class="h3">Descuento por equipos</h3>
+              <p>¿Tienes equipos compatibles? Te los descontamos de la instalación. Aprovecha tus dispositivos existentes.</p>
+            </li>
+            <li class="benefit">
+              <span class="benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg></span>
+              <h3 class="h3">Cotizaciones especiales</h3>
+              <p>¿No tenemos cobertura en tu zona? Podemos hacer una cotización especial para llevarte internet.</p>
+            </li>
+            <li class="benefit">
+              <span class="benefit__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+              <h3 class="h3">Programa de referencias</h3>
+              <p>Recomiéndanos y gana. Por cada amigo o familiar que instale, recibe 1 mes gratis de servicio. <a href="#referidos">Cómo funciona</a></p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Cobertura -->
+      <section class="section section--surface" id="cobertura" aria-labelledby="cobertura-title">
+        <div class="wrap coverage">
+          <div class="coverage__copy">
+            <h2 class="h2" id="cobertura-title">Cobertura en 10+ localidades</h2>
+            <p class="lead">Brindamos servicio de internet en estas localidades de Jalisco, con enlaces que salen de un mismo punto hacia cada comunidad.</p>
+            <div class="callout">
+              <p><strong>¿No ves tu localidad?</strong> Llegamos hasta donde otros no llegan. Podemos hacer una cotización especial para tu zona.</p>
+              <a class="btn btn--primary" href="https://wa.me/523344510877?text=Hola%2C%20quiero%20verificar%20si%20tienen%20cobertura%20en%20mi%20zona" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Solicitar cotización especial</a>
+            </div>
+          </div>
+          <div class="net">
+            <svg class="net__svg" aria-hidden="true"></svg>
+            <div class="net__hub" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-tower"/></svg></div>
+            <ul class="net__towns" role="list" aria-label="Localidades con cobertura">
+              <li class="net__town"><span class="net__dot"></span>Casimiro Castillo</li>
+              <li class="net__town"><span class="net__dot"></span>El Zapotillo</li>
+              <li class="net__town"><span class="net__dot"></span>Lo Arado</li>
+              <li class="net__town"><span class="net__dot"></span>Ejido Modelo</li>
+              <li class="net__town"><span class="net__dot"></span>Villa Purificación</li>
+              <li class="net__town"><span class="net__dot"></span>Ejido Corral de Piedra</li>
+              <li class="net__town"><span class="net__dot"></span>San Miguel</li>
+              <li class="net__town"><span class="net__dot"></span>Llano del Higo</li>
+              <li class="net__town"><span class="net__dot"></span>Los Cimientos</li>
+              <li class="net__town"><span class="net__dot"></span>Zapotán</li>
+              <li class="net__town"><span class="net__dot"></span>Tecomates</li>
+              <li class="net__town"><span class="net__dot"></span>Poblado Piedra Pesada</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instalación -->
+      <section class="section" id="instalacion" aria-labelledby="instalacion-title">
+        <div class="wrap">
+          <div class="section-head section-head--split">
+            <h2 class="h2" id="instalacion-title">Así de fácil te conectamos</h2>
+            <p class="lead">De tu primer mensaje a navegar en casa, en cuatro pasos.</p>
+          </div>
+          <ol class="process" role="list">
+            <li class="process__step">
+              <span class="process__icon"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></span>
+              <h3 class="h3">Solicita tu servicio</h3>
+              <p>Llena el formulario o escríbenos por WhatsApp con tu localidad y el plan que te interesa.</p>
+            </li>
+            <li class="process__step">
+              <span class="process__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+              <h3 class="h3">Confirmamos tu cobertura</h3>
+              <p>Revisamos la señal en tu domicilio y acordamos contigo el día de la instalación.</p>
+            </li>
+            <li class="process__step">
+              <span class="process__icon"><svg class="icon" aria-hidden="true"><use href="#i-toolbox"/></svg></span>
+              <h3 class="h3">Instalamos tu equipo</h3>
+              <p>Colocamos la antena y el router wifi. Si ya tienes equipos compatibles, te los descontamos.</p>
+            </li>
+            <li class="process__step">
+              <span class="process__icon"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+              <h3 class="h3">Empieza a navegar</h3>
+              <p>Quedas conectado con datos ilimitados. Pagas tu mensualidad del día 25 al 1, en línea o en efectivo.</p>
+            </li>
+          </ol>
+          <div class="gallery">
+            <figure class="gallery__item">
+              <img src="assets/img/rack.webp" alt="Rack de telecomunicaciones de Velocity Wifi con switches y cableado ordenado" width="1080" height="607" loading="lazy" />
+            </figure>
+            <figure class="gallery__item">
+              <img src="assets/img/cobertura.webp" alt="Mapa de enlaces de la red de Velocity Wifi entre Casimiro Castillo y El Zapotillo" width="1140" height="736" loading="lazy" />
+            </figure>
+            <figure class="gallery__item gallery__item--contain">
+              <img src="assets/img/equipos.webp" alt="Antena receptora y router wifi que se instalan en casa del cliente" width="1366" height="768" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Solicitud -->
+      <section class="section section--night" id="solicitar" aria-labelledby="solicitar-title">
+        <div class="wrap request">
+          <div class="request__copy">
+            <h2 class="h2" id="solicitar-title">Solicita tu instalación</h2>
+            <p class="lead">Déjanos tus datos y te contactamos para confirmar cobertura y agendar la visita.</p>
+            <ul class="request__notes" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Al enviar, se abre WhatsApp con tu solicitud lista. Solo presiona enviar.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Este sitio no guarda tus datos. Consulta nuestro <a href="aviso-privacidad.html">Aviso de Privacidad</a>.</span></li>
+            </ul>
+          </div>
+          <form class="request-form" novalidate>
+            <div class="field">
+              <label for="f-nombre">Nombre completo</label>
+              <input id="f-nombre" name="nombre" type="text" autocomplete="name" required />
+              <p class="field__error" id="f-nombre-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-telefono">Teléfono</label>
+              <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 dígitos" required />
+              <p class="field__error" id="f-telefono-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-localidad">Localidad</label>
+              <select id="f-localidad" name="localidad" required>
+                <option value="">Elige tu localidad</option><option value="Casimiro Castillo">Casimiro Castillo</option><option value="El Zapotillo">El Zapotillo</option><option value="Lo Arado">Lo Arado</option><option value="Ejido Modelo">Ejido Modelo</option><option value="Villa Purificación">Villa Purificación</option><option value="Ejido Corral de Piedra">Ejido Corral de Piedra</option><option value="San Miguel">San Miguel</option><option value="Llano del Higo">Llano del Higo</option><option value="Los Cimientos">Los Cimientos</option><option value="Zapotán">Zapotán</option><option value="Tecomates">Tecomates</option><option value="Poblado Piedra Pesada">Poblado Piedra Pesada</option>
+                <option value="Otra">Otra (cotización especial)</option>
+              </select>
+              <p class="field__error" id="f-localidad-error"></p>
+            </div>
+            <div class="field">
+              <label for="f-plan">Plan de interés</label>
+              <select id="f-plan" name="plan">
+                <option value="No sé, recomiéndenme">No sé, recomiéndenme</option>
+                <option value="10 Mbps">10 Mbps</option>
+                <option value="20 Mbps">20 Mbps</option>
+                <option value="30 Mbps">30 Mbps</option>
+                <option value="60 Mbps">60 Mbps</option>
+              </select>
+            </div>
+            <fieldset class="field field--full">
+              <legend>Tipo de servicio</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="tipo" value="Hogar" checked /><span>Hogar</span></label>
+                <label class="chip"><input type="radio" name="tipo" value="Negocio" /><span>Negocio</span></label>
               </div>
+            </fieldset>
+            <div class="field field--full">
+              <label for="f-direccion">Dirección o referencias <span class="field__opt">(opcional)</span></label>
+              <input id="f-direccion" name="direccion" type="text" autocomplete="street-address" />
             </div>
-
-            <!-- Slide 3 -->
-            <div class="carousel-slide">
-              <img src="Cobertura.png" alt="Cobertura Velocity Wifi" />
-              <div class="carousel-caption">
-                <h3>Amplia Cobertura</h3>
-                <p>Llegamos hasta donde otros no llegan</p>
-              </div>
+            <div class="field field--full">
+              <label for="f-comentarios">Comentarios <span class="field__opt">(opcional)</span></label>
+              <textarea id="f-comentarios" name="comentarios" rows="3"></textarea>
             </div>
-
-            <!-- Slide 4 -->
-            <div class="carousel-slide">
-              <img
-                src="compliance-test-ubiquiti.jpg"
-                alt="Clientes Satisfechos"
-              />
-              <div class="carousel-caption">
-                <h3>Clientes Satisfechos</h3>
-                <p>Tu satisfacción es nuestra prioridad</p>
-              </div>
+            <div class="field--full request-form__submit">
+              <button class="btn btn--primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Enviar solicitud por WhatsApp</button>
+              <p class="request-form__status" role="status"></p>
             </div>
-          </div>
-
-          <button class="carousel-nav prev" onclick="moveCarousel(-1)">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-          <button class="carousel-nav next" onclick="moveCarousel(1)">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
+          </form>
         </div>
+      </section>
 
-        <div class="carousel-dots" id="carouselDots"></div>
-      </div>
-    </section>
-
-    <!-- Referral Program Section -->
-    <section class="referral">
-      <div class="referral-content">
-        <div class="referral-card">
-          <div class="referral-header">
-            <div class="referral-icon">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"
-                />
-              </svg>
-            </div>
-            <h2 class="referral-title">Gana 1 Mes Gratis</h2>
-            <p class="referral-subtitle">
-              Recomiéndanos con familiares y amigos
-            </p>
+      <!-- Referidos -->
+      <section class="section referral" id="referidos" aria-labelledby="referidos-title">
+        <div class="wrap referral__grid">
+          <div class="referral__copy">
+            <h2 class="referral__title" id="referidos-title">Gana 1 mes gratis</h2>
+            <p>Recomiéndanos con familiares y amigos. Por cada persona que instale, recibes un mes de servicio sin costo.</p>
+            <a class="btn btn--light" href="https://wa.me/523344510877?text=Hola%2C%20quiero%20referir%20a%20un%20amigo%20para%20ganar%201%20mes%20gratis" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Referir a un amigo</a>
           </div>
+          <ol class="steps" role="list">
+            <li class="step">
+              <h3 class="h3">Envíanos los datos</h3>
+              <p>Manda por WhatsApp el nombre y número de teléfono de tu referido antes de que instalemos.</p>
+            </li>
+            <li class="step">
+              <h3 class="h3">Tu referido menciona tu nombre</h3>
+              <p>Al momento de la instalación, tu amigo o familiar debe mencionar que tú lo recomendaste.</p>
+            </li>
+            <li class="step">
+              <h3 class="h3">Recibe tu mes gratis</h3>
+              <p>Una vez confirmada la instalación, recibes 1 mes de servicio completamente gratis.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-          <div class="referral-steps">
-            <div class="referral-step">
-              <div class="step-number">1</div>
-              <h3>Envíanos los Datos</h3>
-              <p>
-                Manda por WhatsApp el nombre y número de teléfono de tu referido
-                antes de que instalemos
-              </p>
-            </div>
-
-            <div class="referral-step">
-              <div class="step-number">2</div>
-              <h3>Tu Referido Menciona tu Nombre</h3>
-              <p>
-                Al momento de la instalación, tu amigo o familiar debe mencionar
-                que tú lo recomendaste
-              </p>
-            </div>
-
-            <div class="referral-step">
-              <div class="step-number">3</div>
-              <h3>Recibe tu Mes Gratis</h3>
-              <p>
-                Una vez confirmada la instalación, recibes 1 mes de servicio
-                completamente gratis
-              </p>
-            </div>
+      <!-- Preguntas frecuentes -->
+      <section class="section" id="preguntas" aria-labelledby="preguntas-title">
+        <div class="wrap faq">
+          <div class="faq__intro">
+            <h2 class="h2" id="preguntas-title">Preguntas frecuentes</h2>
+            <p class="lead">Lo que más nos preguntan antes de contratar.</p>
+            <a class="btn btn--ghost" href="https://wa.me/523344510877?text=Hola%2C%20tengo%20una%20duda%20sobre%20el%20servicio%20de%20Velocity%20Wifi" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Hacer otra pregunta</a>
           </div>
-
-          <div style="text-align: center; margin-top: 3rem">
-            <a
-              href="https://wa.me/523344510877?text=Hola%2C%20quiero%20referir%20a%20un%20amigo%20para%20ganar%201%20mes%20gratis"
-              class="btn-primary"
-              target="_blank"
-            >
-              <svg viewBox="0 0 24 24" width="20" height="20">
-                <path
-                  fill="currentColor"
-                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
-                />
-              </svg>
-              Referir un Amigo Ahora
-            </a>
+          <div class="faq__list">
+            <details class="faq__item">
+              <summary><span>¿Tengo que firmar un contrato forzoso?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="faq__answer"><p>No. Puedes cancelar cuando quieras y sin penalizaciones.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>¿Cuánto cuesta el servicio?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="faq__answer"><p>Los precios y costos de instalación pueden variar según tu zona. Escríbenos por WhatsApp con tu localidad y te damos el precio exacto. Además, diferimos los costos de instalación para tu comodidad.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>¿Los datos tienen límite?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="faq__answer"><p>No. Todos los planes incluyen datos completamente ilimitados.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>¿Qué significa velocidad simétrica?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="faq__answer"><p>Que tienes la misma velocidad de subida y de bajada. Se nota en videollamadas, al subir archivos y al trabajar desde casa.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>¿Qué plan me conviene?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="faq__answer"><p>Depende de cuántos dispositivos conectas y para qué usas internet. Prueba el <a href="#asistente">asistente de planes</a> o pregúntanos por WhatsApp.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>Mi localidad no aparece en la lista, ¿pueden llegar?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="faq__answer"><p>Llegamos hasta donde otros no llegan. Pídenos una cotización especial y revisamos cómo llevarte internet.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>¿Puedo usar mis propios equipos?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="faq__answer"><p>Sí. Si tus equipos son compatibles, te los descontamos del costo de instalación.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>¿Cómo y cuándo pago mi mensualidad?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="faq__answer"><p>Del día 25 al día 1, que es la fecha límite. Puedes pagar en línea o en efectivo en Dulcería Sagui, Av. El Zapotillo Sur #8. <a href="pagos.html">Ver métodos de pago</a>.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>¿Qué hago si tengo una falla en mi conexión?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="faq__answer"><p>Escríbenos por WhatsApp. Nuestro equipo técnico está listo para ayudarte.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary><span>¿Cómo gano un mes gratis?</span><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div class="faq__answer"><p>Recomiéndanos. Por cada amigo o familiar que instale, recibes 1 mes de servicio gratis. <a href="#referidos">Ver cómo funciona</a>.</p></div>
+            </details>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="planes" class="plans">
-      <div class="section-header">
-        <h2 class="section-title" style="color: white">Planes de Internet</h2>
-        <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.8)">
-          Elige el plan perfecto para tus necesidades. Todos incluyen datos
-          ilimitados y velocidad simétrica.
-        </p>
-      </div>
-
-      <div class="plans-grid">
-        <div class="plan-card">
-          <div class="plan-header">
-            <div class="plan-speed">10</div>
-            <div class="plan-label">Mbps</div>
+      <!-- Clientes -->
+      <section class="section section--surface" id="clientes" aria-labelledby="clientes-title">
+        <div class="wrap">
+          <div class="section-head section-head--split">
+            <h2 class="h2" id="clientes-title">¿Ya eres cliente?</h2>
+            <p class="lead">Paga tu mensualidad, pide soporte técnico o recomiéndanos desde aquí.</p>
           </div>
-          <ul class="plan-features">
-            <li>Ideal para navegación básica</li>
-            <li>Redes sociales y mensajería</li>
-            <li>1-2 dispositivos conectados</li>
-            <li>Datos ilimitados y simétricos</li>
+          <ul class="client-links" role="list">
+            <li>
+              <a class="client-link" href="pagos.html">
+                <span class="client-link__icon"><svg class="icon" aria-hidden="true"><use href="#i-card"/></svg></span>
+                <h3 class="h3">Realizar pago</h3>
+                <p>Paga tu mensualidad en línea o en efectivo. Te explicamos el proceso paso a paso.</p>
+                <span class="client-link__cta">Ver métodos de pago<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="client-link" href="https://wa.me/523344510877?text=Hola%2C%20soy%20cliente%20y%20necesito%20asistencia%20t%C3%A9cnica" target="_blank" rel="noopener">
+                <span class="client-link__icon"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>
+                <h3 class="h3">Asistencia técnica</h3>
+                <p>¿Tienes problemas con tu conexión? Nuestro equipo técnico está listo para ayudarte.</p>
+                <span class="client-link__cta">Solicitar soporte<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+              </a>
+            </li>
+            <li>
+              <a class="client-link" href="https://wa.me/523344510877?text=Hola%2C%20soy%20cliente%20y%20quiero%20referir%20a%20alguien" target="_blank" rel="noopener">
+                <span class="client-link__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+                <h3 class="h3">Referir y ganar</h3>
+                <p>Recomiéndanos con un amigo o familiar y gana 1 mes gratis de servicio.</p>
+                <span class="client-link__cta">Referir ahora<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+              </a>
+            </li>
           </ul>
-          <a
-            href="https://wa.me/523344510877?text=Hola%2C%20quiero%20información%20del%20plan%2010%20Mbps"
-            class="plan-cta"
-            target="_blank"
-            >Solicitar Plan</a
-          >
         </div>
+      </section>
 
-        <div class="plan-card">
-          <div class="plan-header">
-            <div class="plan-speed">20</div>
-            <div class="plan-label">Mbps</div>
+      <!-- Contacto -->
+      <section class="section section--night" id="contacto" aria-labelledby="contacto-title">
+        <div class="wrap contact">
+          <div class="contact__copy">
+            <h2 class="h2" id="contacto-title">Contáctanos</h2>
+            <p class="lead">Estamos listos para conectarte. Llámanos o escríbenos.</p>
+            <a class="contact__phone" href="tel:+523344510877">33 4451 0877</a>
+            <div class="actions">
+              <a class="btn btn--primary" href="https://wa.me/523344510877?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20Velocity%20Wifi" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Escribir por WhatsApp</a>
+              <a class="btn btn--ghost-light" href="tel:+523344510877"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
+            </div>
           </div>
-          <ul class="plan-features">
-            <li>Perfecto para el hogar</li>
-            <li>Streaming en HD</li>
-            <li>3-4 dispositivos conectados</li>
-            <li>Datos ilimitados y simétricos</li>
+          <ul class="contact__list" role="list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+523344510877"><strong>Teléfono</strong><span>+52 33 4451 0877 · Llama directamente</span></a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><a href="https://wa.me/523344510877?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20Velocity%20Wifi" target="_blank" rel="noopener"><strong>WhatsApp</strong><span>+52 33 4451 0877 · Respuesta inmediata</span></a></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><strong>Dirección</strong><span>Avenida El Zapotillo Sur #8, Jalisco, México</span></div></li>
           </ul>
-          <a
-            href="https://wa.me/523344510877?text=Hola%2C%20quiero%20información%20del%20plan%2020%20Mbps"
-            class="plan-cta"
-            target="_blank"
-            >Solicitar Plan</a
-          >
         </div>
+      </section>
+    </main>
 
-        <div class="plan-card">
-          <div class="plan-header">
-            <div class="plan-speed">30</div>
-            <div class="plan-label">Mbps</div>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="site-footer__grid">
+          <div class="site-footer__brand">
+            <img src="assets/img/logo.webp" alt="Velocity Wifi" width="560" height="199" loading="lazy" />
+            <p>Internet inalámbrico y fibra óptica.<br />Avenida El Zapotillo Sur #8, Jalisco.</p>
           </div>
-          <ul class="plan-features">
-            <li>Para familias grandes</li>
-            <li>Múltiples dispositivos</li>
-            <li>Gaming y trabajo remoto</li>
-            <li>Datos ilimitados y simétricos</li>
-          </ul>
-          <a
-            href="https://wa.me/523344510877?text=Hola%2C%20quiero%20información%20del%20plan%2030%20Mbps"
-            class="plan-cta"
-            target="_blank"
-            >Solicitar Plan</a
-          >
+          <nav aria-label="Documentos legales">
+            <h2>Legal</h2>
+            <ul class="legal-links">
+            <li><a href="aviso-privacidad.html">Aviso de Privacidad</a></li>
+            <li><a href="terminos.html">Términos y Condiciones</a></li>
+            <li><a href="cookies.html">Aviso de Cookies</a></li>
+            <li><a href="carta-derechos.html">Carta de Derechos Mínimos</a></li>
+            <li><a href="avisos-importantes.html">Avisos Importantes</a></li>
+            <li><a href="codigo-gestion-trafico.html">Código de Gestión de Tráfico</a></li>
+            <li><a href="seguridad-justicia.html">Colaboración en Seguridad y Justicia</a></li>
+            <li><a href="codigo-practicas-comerciales.html">Código de Prácticas Comerciales</a></li>
+            <li><a href="informacion-transparente.html">Información Transparente</a></li>
+            <li><a href="atencion-quejas.html">Atención a Quejas</a></li>
+            <li><a href="titulo-concesion.html">Título de Concesión</a></li>
+            </ul>
+          </nav>
         </div>
-
-        <div class="plan-card">
-          <div class="plan-header">
-            <div class="plan-speed">60</div>
-            <div class="plan-label">Mbps</div>
-          </div>
-          <ul class="plan-features">
-            <li>Máximo rendimiento</li>
-            <li>Streaming 4K sin interrupciones</li>
-            <li>Ideal para negocios</li>
-            <li>Datos ilimitados y simétricos</li>
-          </ul>
-          <a
-            href="https://wa.me/523344510877?text=Hola%2C%20quiero%20información%20del%20plan%2060%20Mbps"
-            class="plan-cta"
-            target="_blank"
-            >Solicitar Plan</a
-          >
-        </div>
-      </div>
-
-      <div
-        style="
-          text-align: center;
-          margin-top: 4rem;
-          position: relative;
-          z-index: 1;
-        "
-      >
-        <p
-          style="
-            font-size: 1.1rem;
-            color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 1.5rem;
-          "
-        >
-          Los precios y costos de instalación pueden variar según tu zona
-        </p>
-        <a
-          href="https://wa.me/523344510877?text=Hola%2C%20quiero%20consultar%20el%20precio%20en%20mi%20zona"
-          class="btn-primary"
-          target="_blank"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <circle cx="12" cy="10" r="3" />
-            <path
-              d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-            />
-          </svg>
-          Consultar Precio en Mi Zona
-        </a>
-      </div>
-    </section>
-
-    <section id="cobertura" class="coverage">
-      <div class="coverage-container">
-        <div class="section-header">
-          <h2 class="section-title">Zonas de Cobertura</h2>
-          <p class="section-subtitle">
-            Brindamos servicio de internet en las siguientes localidades de
-            Jalisco
-          </p>
-        </div>
-
-        <div class="coverage-grid">
-          <div class="coverage-item">
-            <div class="coverage-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="10" r="3" />
-                <path
-                  d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-                />
-              </svg>
-            </div>
-            <span class="coverage-name">Casimiro Castillo</span>
-          </div>
-          <div class="coverage-item">
-            <div class="coverage-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="10" r="3" />
-                <path
-                  d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-                />
-              </svg>
-            </div>
-            <span class="coverage-name">El Zapotillo</span>
-          </div>
-          <div class="coverage-item">
-            <div class="coverage-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="10" r="3" />
-                <path
-                  d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-                />
-              </svg>
-            </div>
-            <span class="coverage-name">Lo Arado</span>
-          </div>
-          <div class="coverage-item">
-            <div class="coverage-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="10" r="3" />
-                <path
-                  d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-                />
-              </svg>
-            </div>
-            <span class="coverage-name">Ejido Modelo</span>
-          </div>
-          <div class="coverage-item">
-            <div class="coverage-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="10" r="3" />
-                <path
-                  d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-                />
-              </svg>
-            </div>
-            <span class="coverage-name">Villa Purificación</span>
-          </div>
-          <div class="coverage-item">
-            <div class="coverage-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="10" r="3" />
-                <path
-                  d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-                />
-              </svg>
-            </div>
-            <span class="coverage-name">Ejido Corral de Piedra</span>
-          </div>
-          <div class="coverage-item">
-            <div class="coverage-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="10" r="3" />
-                <path
-                  d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-                />
-              </svg>
-            </div>
-            <span class="coverage-name">San Miguel</span>
-          </div>
-          <div class="coverage-item">
-            <div class="coverage-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="10" r="3" />
-                <path
-                  d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-                />
-              </svg>
-            </div>
-            <span class="coverage-name">Llano del Higo</span>
-          </div>
-          <div class="coverage-item">
-            <div class="coverage-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="10" r="3" />
-                <path
-                  d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-                />
-              </svg>
-            </div>
-            <span class="coverage-name">Los Cimientos</span>
-          </div>
-          <div class="coverage-item">
-            <div class="coverage-icon">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="10" r="3" />
-                <path
-                  d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"
-                />
-              </svg>
-            </div>
-            <span class="coverage-name">Zapotán</span>
-          </div>
-        </div>
-
-        <div style="text-align: center; margin-top: 3rem">
-          <p
-            style="
-              font-size: 1.15rem;
-              color: #555;
-              margin-bottom: 1.5rem;
-              max-width: 600px;
-              margin-left: auto;
-              margin-right: auto;
-            "
-          >
-            <strong>¿No ves tu localidad?</strong> No te preocupes, llegamos
-            hasta donde otros no llegan. Podemos hacer una cotización especial
-            para tu zona.
-          </p>
-          <a
-            href="https://wa.me/523344510877?text=Hola%2C%20quiero%20verificar%20si%20tienen%20cobertura%20en%20mi%20zona"
-            class="btn-primary"
-            target="_blank"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            Solicitar Cotización Especial
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Existing Customers Section -->
-    <section id="clientes" class="existing-customers">
-      <div class="existing-customers-content">
-        <div class="section-header">
-          <h2 class="section-title" style="color: white">¿Ya Eres Cliente?</h2>
-          <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.8)">
-            Accede a nuestros servicios exclusivos para clientes
-          </p>
-        </div>
-
-        <div class="customer-actions">
-          <a
-            href="pagos.html"
-            class="customer-card"
-            target="_blank"
-          >
-            <div class="customer-card-icon">
-              <svg viewBox="0 0 24 24">
-                <rect x="2" y="5" width="20" height="14" rx="2" />
-                <path d="M2 10h20" />
-              </svg>
-            </div>
-            <h3>Realizar Pago</h3>
-            <p>
-              Paga tu mensualidad de forma rápida y segura. Te ayudamos con el
-              proceso.
-            </p>
-            <span class="customer-card-button">Pagar Ahora</span>
-          </a>
-
-          <a
-            href="https://wa.me/523344510877?text=Hola%2C%20soy%20cliente%20y%20necesito%20asistencia%20técnica"
-            class="customer-card"
-            target="_blank"
-          >
-            <div class="customer-card-icon">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
-                />
-              </svg>
-            </div>
-            <h3>Asistencia Técnica</h3>
-            <p>
-              ¿Tienes problemas con tu conexión? Nuestro equipo técnico está
-              listo para ayudarte.
-            </p>
-            <span class="customer-card-button">Solicitar Soporte</span>
-          </a>
-
-          <a
-            href="https://wa.me/523344510877?text=Hola%2C%20soy%20cliente%20y%20quiero%20referir%20a%20alguien"
-            class="customer-card"
-            target="_blank"
-          >
-            <div class="customer-card-icon">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"
-                />
-              </svg>
-            </div>
-            <h3>Referir y Ganar</h3>
-            <p>
-              Recomiéndanos con un amigo o familiar y gana 1 mes gratis de
-              servicio.
-            </p>
-            <span class="customer-card-button">Referir Ahora</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="contacto" class="contact">
-      <div class="contact-content">
-        <div class="section-header">
-          <h2 class="section-title" style="color: white">Contáctanos</h2>
-          <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.9)">
-            Estamos listos para conectarte. Solicita tu instalación hoy mismo.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-card">
-            <div class="contact-card-icon">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
-                />
-              </svg>
-            </div>
-            <h3>Teléfono</h3>
-            <p>+52 33 4451 0877</p>
-            <p style="margin-top: 0.5rem; font-size: 0.95rem">
-              Llama directamente
-            </p>
-          </div>
-
-          <div class="contact-card">
-            <div class="contact-card-icon">
-              <svg viewBox="0 0 24 24">
-                <path
-                  fill="white"
-                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
-                />
-              </svg>
-            </div>
-            <h3>WhatsApp</h3>
-            <p>+52 33 4451 0877</p>
-            <p style="margin-top: 0.5rem; font-size: 0.95rem">
-              Respuesta inmediata
-            </p>
-          </div>
-
-          <div class="contact-card">
-            <div class="contact-card-icon">
-              <svg viewBox="0 0 24 24">
-                <path
-                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
-                />
-              </svg>
-            </div>
-            <h3>Dirección</h3>
-            <p>Avenida El Zapotillo Sur #8</p>
-            <p style="margin-top: 0.5rem; font-size: 0.95rem">
-              Jalisco, México
-            </p>
-          </div>
-        </div>
-
-        <a
-          href="https://wa.me/523344510877?text=Hola%2C%20quiero%20contratar%20internet%20Velocity%20Wifi"
-          class="btn-primary"
-          style="margin-top: 2rem; background: white; color: #0077b6"
-          target="_blank"
-        >
-          <svg viewBox="0 0 24 24" width="20" height="20">
-            <path
-              fill="currentColor"
-              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
-            />
-          </svg>
-          Solicitar Instalación Ahora
-        </a>
-      </div>
-    </section>
-
-    <footer>
-      <p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem">
-        Velocity Wifi
-      </p>
-      <p>&copy; 2026 Velocity Wifi. Todos los derechos reservados.</p>
-
-      <div style="margin-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.2rem;">
-        <p style="font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 0.75rem;">Legal</p>
-        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 0.85rem;">
-          <a href="aviso-privacidad.html" style="color: rgba(255,255,255,0.85);">Aviso de Privacidad</a>
-          <a href="terminos.html" style="color: rgba(255,255,255,0.85);">Términos y Condiciones</a>
-          <a href="cookies.html" style="color: rgba(255,255,255,0.85);">Aviso de Cookies</a>
-          <a href="carta-derechos.html" style="color: rgba(255,255,255,0.85);">Carta de Derechos Mínimos</a>
-          <a href="avisos-importantes.html" style="color: rgba(255,255,255,0.85);">Avisos Importantes</a>
-          <a href="codigo-gestion-trafico.html" style="color: rgba(255,255,255,0.85);">Código de Gestión de Tráfico</a>
-          <a href="seguridad-justicia.html" style="color: rgba(255,255,255,0.85);">Colaboración en Seguridad y Justicia</a>
-          <a href="codigo-practicas-comerciales.html" style="color: rgba(255,255,255,0.85);">Código de Prácticas Comerciales</a>
-          <a href="informacion-transparente.html" style="color: rgba(255,255,255,0.85);">Información Transparente</a>
-          <a href="atencion-quejas.html" style="color: rgba(255,255,255,0.85);">Atención a Quejas</a>
-          <a href="titulo-concesion.html" style="color: rgba(255,255,255,0.85);">Título de Concesión</a>
+        <div class="site-footer__base">
+          <p>&copy; 2027 Velocity Wifi. Todos los derechos reservados.</p>
+          <p><a href="pagos.html">Métodos de pago</a></p>
         </div>
       </div>
     </footer>
 
-    <a href="tel:+523344510877" class="phone-float">
-      <span class="float-label">Llama Ahora</span>
-      <svg viewBox="0 0 24 24">
-        <path
-          d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
-        />
-      </svg>
+    <a class="wa-float" href="https://wa.me/523344510877?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20Velocity%20Wifi" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span>
     </a>
 
-    <a
-      href="https://wa.me/523344510877?text=Hola%2C%20necesito%20información%20sobre%20Velocity%20Wifi"
-      class="whatsapp-float"
-      target="_blank"
-    >
-      <span class="float-label">WhatsApp</span>
-      <svg viewBox="0 0 24 24">
-        <path
-          fill="currentColor"
-          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
-        />
-      </svg>
-    </a>
+    <div class="action-bar">
+      <a class="btn btn--ghost" href="tel:+523344510877"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a>
+      <a class="btn btn--wa" href="https://wa.me/523344510877?text=Hola%2C%20necesito%20informaci%C3%B3n%20sobre%20Velocity%20Wifi" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+    </div>
+
+    <script src="assets/js/site.js" defer></script>
   </body>
 </html>
