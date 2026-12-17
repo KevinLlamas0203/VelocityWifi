@@ -19,8 +19,7 @@
   }
 
   function svg(name) {
-    var fill = name === "whatsapp" ? " icon--fill" : "";
-    return '<svg class="icon' + fill + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+    return '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
   }
 
   function normalize(str) {
@@ -297,6 +296,8 @@
         var line = document.createElementNS(NS, "path");
         line.setAttribute("d", path);
         line.setAttribute("class", "net__line");
+        line.setAttribute("pathLength", "100");
+        line.style.setProperty("--i", String(i));
         svgEl.appendChild(line);
 
         var pulse = document.createElementNS(NS, "path");
@@ -320,9 +321,106 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
+          if (entry.isIntersecting) net.classList.add("is-drawn");
           net.classList.toggle("is-live", entry.isIntersecting && !reduceMotion.matches);
         });
       }).observe(net);
     }
+  }
+  /* Revelado al hacer scroll: una sola vez por elemento, en cascada por grupo */
+  var revealGroups = [
+    ".section-head",
+    ".benefits__intro",
+    ".coverage__copy",
+    ".request__copy",
+    ".faq__intro",
+    ".planner",
+    ".plans-foot",
+    ".referral .wrap > *",
+    ".plans > .plan",
+    ".benefit-list > li",
+    ".process > li",
+    ".gallery > figure",
+    ".net__towns > li",
+    ".faq__list > details",
+    ".client-links > li",
+    ".contact__list > li",
+    ".request-form"
+  ];
+  if ("IntersectionObserver" in window) {
+    var pending = [];
+    var reveal = function (el) {
+      if (el.classList.contains("is-in")) return;
+      revealIO.unobserve(el);
+      el.classList.add("is-in");
+      /* Al terminar se retira el atributo para no pisar las transiciones propias */
+      var done = function (e) {
+        if (e && e.target !== el) return;
+        el.removeAttribute("data-reveal");
+        el.removeEventListener("transitionend", done);
+      };
+      el.addEventListener("transitionend", done);
+      setTimeout(done, 1600);
+    };
+    var revealIO = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          reveal(entry.target);
+        });
+        /* Si se saltó contenido (ancla o scroll rápido), lo que quedó arriba se muestra ya */
+        pending = pending.filter(function (el) {
+          if (el.classList.contains("is-in")) return false;
+          if (el.getBoundingClientRect().bottom < 0) {
+            el.style.setProperty("--ri", "0");
+            reveal(el);
+            return false;
+          }
+          return true;
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    );
+    revealGroups.forEach(function (sel) {
+      var counts = new Map();
+      document.querySelectorAll(sel).forEach(function (el) {
+        var parent = el.parentElement;
+        var n = counts.get(parent) || 0;
+        counts.set(parent, n + 1);
+        el.style.setProperty("--ri", String(Math.min(n, 8)));
+        el.setAttribute("data-reveal", "");
+        pending.push(el);
+        revealIO.observe(el);
+      });
+    });
+  }
+
+  /* Conteo de las velocidades al mostrar los planes */
+  var plansBox = document.querySelector(".plans");
+  if (plansBox && "IntersectionObserver" in window && !reduceMotion.matches) {
+    var nums = plansBox.querySelectorAll(".plan__speed .num");
+    var countIO = new IntersectionObserver(
+      function (entries) {
+        if (!entries[0].isIntersecting) return;
+        countIO.disconnect();
+        var start = performance.now();
+        var dur = 1100;
+        var tick = function (now) {
+          var t = Math.min(1, (now - start) / dur);
+          var eased = 1 - Math.pow(1 - t, 3);
+          nums.forEach(function (n) {
+            n.textContent = String(Math.round(Number(n.dataset.to) * eased));
+          });
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.3 }
+    );
+    nums.forEach(function (n) {
+      n.dataset.to = n.textContent;
+      n.style.fontVariantNumeric = "tabular-nums";
+    });
+    countIO.observe(plansBox);
   }
 })();
